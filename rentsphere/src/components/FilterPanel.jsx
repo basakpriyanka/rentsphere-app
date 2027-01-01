@@ -10,7 +10,7 @@ export default function FilterPanel({ filters, set, reset }) {
       <div className="flex items-center justify-between"><h3 className="font-bold">Filters</h3><button className="text-xs font-semibold text-emerald-600" onClick={reset}>Clear all</button></div>
       {sel('city', 'City', CITIES)}
       <div className="grid grid-cols-2 gap-2">
-        {[['min', 'Min rent ৳'], ['max', 'Max rent ৳']].map(([k, t]) => <Field key={k} label={t}><input className="input" type="number" min="0" value={filters[k]} onChange={(e) => set({ [k]: e.target.value })} /></Field>)}
+        {[['min', 'Min rent ৳'], ['max', 'Max rent ৳']].map(([k, t]) => <Field key={k} label={t}><input className="input" type="number" min="0" step="1000" placeholder={k === 'min' ? 'e.g. 10000' : 'e.g. 25000'} value={filters[k]} onChange={(e) => set({ [k]: e.target.value })} /></Field>)}
       </div>
       {sel('type', 'Property type', PROPERTY_TYPES)}
       <div className="grid grid-cols-2 gap-2">{sel('beds', 'Bedrooms', [1, 2, 3, 4], 'Any', '+')}{sel('baths', 'Bathrooms', [1, 2, 3, 4], 'Any', '+')}</div>

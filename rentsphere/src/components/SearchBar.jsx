@@ -15,7 +15,7 @@ export default function SearchBar() {
       <label className={cell}><Search size={17} className="text-slate-400" /><input className={input} placeholder="Area or keyword" aria-label="Area or keyword" {...bind('q')} /></label>
       <label className={cell}><MapPin size={17} className="text-slate-400" /><select className={input} aria-label="Location" {...bind('city')}><option value="">All cities</option>{CITIES.map((c) => <option key={c}>{c}</option>)}</select></label>
       <label className={cell}><Home size={17} className="text-slate-400" /><select className={input} aria-label="Property type" {...bind('type')}><option value="">Any type</option>{PROPERTY_TYPES.map((c) => <option key={c}>{c}</option>)}</select></label>
-      <label className={cell}><Wallet size={17} className="text-slate-400" /><input className={input} type="number" min="0" placeholder="Max rent (৳)" aria-label="Maximum rent" {...bind('max')} /></label>
+      <label className={cell}><Wallet size={17} className="text-slate-400" /><input className={input} type="number" min="0" step="1000" placeholder="Max rent (৳)" aria-label="Maximum rent" {...bind('max')} /></label>
       <button className="btn-accent px-6"><Search size={17} />Search</button>
     </form>
   );
